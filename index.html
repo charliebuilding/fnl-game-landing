@@ -130,6 +130,8 @@
         }
 
         .play-btn {
+            position: relative;
+            overflow: hidden;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -146,18 +148,74 @@
             letter-spacing: 1.5px;
             text-decoration: none;
             border-radius: 10px;
-            box-shadow: 0 0 40px rgba(0, 255, 209, 0.35), 0 10px 30px rgba(255, 0, 107, 0.25);
+            box-shadow: 0 0 30px rgba(0, 255, 209, 0.35), 0 10px 30px rgba(255, 0, 107, 0.25);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
             width: 100%;
             max-width: 280px;
+            animation: halo-pulse 2.4s ease-in-out infinite;
+        }
+        /* Shimmer sweep */
+        .play-btn::before {
+            content: '';
+            position: absolute;
+            top: -25%;
+            left: 0;
+            width: 60%;
+            height: 150%;
+            background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.5) 50%,
+                rgba(255, 255, 255, 0) 100%);
+            transform: translateX(-200%) skewX(-20deg);
+            pointer-events: none;
+            z-index: 0;
+            animation: shimmer-sweep 3.5s ease-in-out infinite;
+        }
+        .play-btn > * ,
+        .play-btn {
+            /* ensure text content sits above shimmer */
+        }
+        .play-btn .btn-label,
+        .play-btn .arrow {
+            position: relative;
+            z-index: 1;
+        }
+        .play-btn .arrow {
+            display: inline-block;
+            transition: transform 0.3s ease;
+            animation: arrow-nudge 2.4s ease-in-out infinite;
         }
         .play-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 60px rgba(0, 255, 209, 0.55), 0 14px 36px rgba(255, 0, 107, 0.35);
+            box-shadow: 0 0 60px rgba(0, 255, 209, 0.7), 0 14px 36px rgba(255, 0, 107, 0.45), 0 0 100px rgba(0, 255, 209, 0.3);
+            animation-play-state: paused;
+        }
+        .play-btn:hover .arrow {
+            animation: none;
+            transform: translateX(6px);
         }
         .play-btn:active {
             transform: translateY(1px);
             box-shadow: 0 0 20px rgba(0, 255, 209, 0.4);
+            animation-play-state: paused;
+        }
+
+        @keyframes halo-pulse {
+            0%, 100% {
+                box-shadow: 0 0 30px rgba(0, 255, 209, 0.35), 0 10px 30px rgba(255, 0, 107, 0.25);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(0, 255, 209, 0.75), 0 14px 40px rgba(255, 0, 107, 0.5), 0 0 100px rgba(0, 255, 209, 0.3);
+            }
+        }
+        @keyframes shimmer-sweep {
+            0% { transform: translateX(-200%) skewX(-20deg); }
+            35% { transform: translateX(250%) skewX(-20deg); }
+            100% { transform: translateX(250%) skewX(-20deg); }
+        }
+        @keyframes arrow-nudge {
+            0%, 70%, 100% { transform: translateX(0); }
+            85% { transform: translateX(4px); }
         }
 
         .fine-print {
@@ -174,7 +232,15 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .play-btn { transition: none; }
+            .play-btn,
+            .play-btn::before,
+            .play-btn .arrow {
+                animation: none !important;
+                transition: none;
+            }
+            .play-btn {
+                box-shadow: 0 0 40px rgba(0, 255, 209, 0.5), 0 10px 30px rgba(255, 0, 107, 0.3);
+            }
         }
     </style>
 </head>
@@ -189,7 +255,7 @@
             <p class="blurb">Win prizes and discounts, challenge your friends, and climb the leaderboard.</p>
 
             <a href="https://game.fridaynightlights.run/" target="_blank" rel="noopener" class="play-btn">
-                Play Now →
+                <span class="btn-label">Play Now</span> <span class="arrow">→</span>
             </a>
 
             <p class="fine-print">Free to play · Works on any phone</p>
