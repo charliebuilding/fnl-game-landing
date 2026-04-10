@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0A0A0A">
+    <link rel="icon" href="data:,">
+    <title>Play the Runner Game | Friday Night Lights</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fnl-cyan: #00FFD1;
+            --fnl-magenta: #FF006B;
+            --fnl-yellow: #FFFF00;
+            --fnl-deep-black: #0A0A0A;
+            --fnl-charcoal: #1A1A1A;
+            --fnl-white: #FFFFFF;
+            --fnl-light-grey: #B0B0B0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--fnl-deep-black);
+            color: var(--fnl-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .stage {
+            position: relative;
+            min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            overflow: hidden;
+            background: linear-gradient(180deg, #1a0a3e 0%, #0d0520 50%, var(--fnl-deep-black) 100%);
+        }
+        /* Ambient brand glow — matches homepage hero overlay */
+        .stage::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(0, 255, 209, 0.2) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 0, 107, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--fnl-white);
+        }
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--fnl-cyan), var(--fnl-magenta), var(--fnl-yellow));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--fnl-deep-black);
+        }
+        .logo span {
+            background: linear-gradient(90deg, var(--fnl-cyan), var(--fnl-magenta), var(--fnl-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--fnl-cyan);
+            margin-top: 4px;
+            max-width: 280px;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(44px, 15vw, 64px);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -1.5px;
+            color: var(--fnl-white);
+        }
+        h1 .highlight {
+            background: linear-gradient(90deg, var(--fnl-cyan), var(--fnl-magenta), var(--fnl-yellow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .blurb {
+            font-size: 15px;
+            color: var(--fnl-light-grey);
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 60px;
+            padding: 18px 24px;
+            margin-top: 4px;
+            background: linear-gradient(90deg, var(--fnl-cyan), var(--fnl-magenta));
+            color: var(--fnl-deep-black);
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(0, 255, 209, 0.35), 0 10px 30px rgba(255, 0, 107, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            width: 100%;
+            max-width: 280px;
+        }
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 60px rgba(0, 255, 209, 0.55), 0 14px 36px rgba(255, 0, 107, 0.35);
+        }
+        .play-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 0 20px rgba(0, 255, 209, 0.4);
+        }
+
+        .fine-print {
+            font-size: 13px;
+            color: var(--fnl-light-grey);
+            letter-spacing: 0.5px;
+        }
+
+        @media (min-width: 768px) {
+            .hero { gap: 32px; }
+            h1 { font-size: 72px; letter-spacing: -2px; }
+            .blurb { font-size: 18px; max-width: 420px; }
+            .play-btn { font-size: 22px; min-height: 72px; padding: 22px 52px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .play-btn { transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="stage">
+        <div class="hero">
+            <div class="eyebrow">The Official Friday Night Lights Game</div>
+
+            <h1>JUMP<br>TO<br><span class="highlight">SURVIVE.</span></h1>
+
+            <p class="blurb">Win prizes and discounts, challenge your friends, and climb the leaderboard.</p>
+
+            <a href="https://game.fridaynightlights.run/" target="_blank" rel="noopener" class="play-btn">
+                Play Now →
+            </a>
+
+            <p class="fine-print">Free to play · Works on any phone</p>
+        </div>
+    </main>
+
+</body>
+</html>
